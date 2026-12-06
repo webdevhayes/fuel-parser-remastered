@@ -26,7 +26,7 @@ class View_Plates extends \View
 		}
 
 		// create a parser instance
-		static::$_parser = new \League\Plates\Engine(null, $extension);
+		$parser = new \League\Plates\Engine(null, $extension);
 
 		// any extensions defined?
 		foreach (\Config::get('parser.View_Plates.extensions', array()) as $extension)
@@ -37,15 +37,15 @@ class View_Plates extends \View
 			}
 			if ($extension instanceOf \League\Plates\Extension\ExtensionInterface)
 			{
-				static::$_parser->loadExtension($extension);
+				$parser->loadExtension($extension);
 			}
 			else
 			{
-				throw new \FuelException("Parser: defined Plates extension \"$extension\" is not a valid extension");
+				throw new \FuelException("Parser: defined Plates extension \"".(is_string($extension) ? $extension : get_debug_type($extension))."\" is not a valid extension");
 			}
 		}
 
-		return static::$_parser;
+		return static::$_parser = $parser;
 	}
 
 	// extension used by this template engine
