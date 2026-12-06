@@ -124,7 +124,7 @@ class Smarty_Fuel_Extension
 	{
 		if (isset($params['item']))
 		{
-			$default = $params['default'] ? null : $params['default'];
+			$default = $params['default'] ?? null;
 			return \Config::get($params['item'], $default);
 		}
 		return '';
