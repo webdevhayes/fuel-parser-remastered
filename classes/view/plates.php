@@ -31,13 +31,13 @@ class View_Plates extends \View
 		// any extensions defined?
 		foreach (\Config::get('parser.View_Plates.extensions', array()) as $extension)
 		{
-			if (class_exists($extension))
+			if (is_string($extension) && class_exists($extension))
 			{
 				$extension = new $extension();
 			}
-			if ($extension instanceOf League\Plates\Extension\ExtensionInterface)
+			if ($extension instanceOf \League\Plates\Extension\ExtensionInterface)
 			{
-				static::$_parser->loadExtension($class);
+				static::$_parser->loadExtension($extension);
 			}
 			else
 			{
