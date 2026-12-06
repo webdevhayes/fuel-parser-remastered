@@ -50,7 +50,7 @@ class View_Markdown extends \View
 				// Load the view within the current scope
 				include $_view_filename;
 			}
-			catch (\Exception $e)
+			catch (\Throwable $e)
 			{
 				// Delete the output buffer
 				ob_end_clean();
