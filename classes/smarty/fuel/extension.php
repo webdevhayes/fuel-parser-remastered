@@ -357,7 +357,7 @@ class Smarty_Fuel_Extension
 		$value = isset($params['value']) ? $params['value'] : null;
 		$attributes = isset($params['attrs']) ? $params['attrs'] : array();
 		$checked = isset($params['checked']) ? $params['checked'] : null;
-		return \Form::checkbox($params['field'], $value, $checked, $attributes);
+		return \Form::radio($params['field'], $value, $checked, $attributes);
 	}
 
 	/**
