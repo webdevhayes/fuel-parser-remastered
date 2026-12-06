@@ -81,7 +81,7 @@ class View_Jade extends \View
 		elseif (class_exists('Tale\\Jade\\Renderer'))
 		{
 			// render the template
-			$result = $this->jade_parser($this->cache_init($file))->render($file, $data = $this->get_data());
+			$result = $this->tale_parser($this->cache_init($file))->render($file, $data = $this->get_data());
 
 			// disable sanitization on objects that support it
 			$this->unsanitize($data);
@@ -108,7 +108,7 @@ class View_Jade extends \View
 
 		if ($cache_path !== null AND ! is_dir($cache_path))
 		{
-			mkdir($cache_path, 0777, true);
+			mkdir($cache_path, 0750, true);
 		}
 
 		return $cache_path;

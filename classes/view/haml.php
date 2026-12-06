@@ -61,7 +61,7 @@ class View_Haml extends \View
 
 		if ($cache_path !== null AND ! is_dir($cache_path))
 		{
-			mkdir($cache_path, 0777, true);
+			mkdir($cache_path, 0750, true);
 		}
 
 		static::$_cache = $cache_path;
