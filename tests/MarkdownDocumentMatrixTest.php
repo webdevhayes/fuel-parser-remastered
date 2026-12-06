@@ -29,7 +29,7 @@ final class MarkdownDocumentMatrixTest extends TestCase
 two', '<p>two</p>'],
             'ampersand' => ['A & B', 'A &amp; B'],
             'unicode' => ['Café', '<p>Café</p>'],
-            'escaped' => ['\\*literal\\*', '<p>*literal*</p>'],
+            'escaped' => ['\\*literal\\*', '<p>&#42;literal&#42;</p>'],
             'indented' => ['    code', '<pre><code>code'],
             'rule' => ['---', '<hr'],
             'reference' => ['[Read][id]
