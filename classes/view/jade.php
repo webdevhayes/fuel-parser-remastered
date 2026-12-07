@@ -108,7 +108,7 @@ class View_Jade extends \View
 
 		if ($cache_path !== null AND ! is_dir($cache_path))
 		{
-			mkdir($cache_path, 0777, true);
+			mkdir($cache_path, 0750, true);
 		}
 
 		return $cache_path;
